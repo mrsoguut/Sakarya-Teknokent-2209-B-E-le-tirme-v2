@@ -1,10 +1,12 @@
+import {fileURLToPath} from "node:url";
+import messages from "../js/templates.js";
 // Yalnızca sunucu içinden çağrılır. Güvenilir, doğrulanmış olay kayıtları gerekir.
 // Tarayıcıdaki örnek alıcıları ve demo bildirimlerini buraya aktarmayın.
 export async function deliver(event,transport,from) {
   const {to,subject,body,id}=event;
   if(!id || !/^[\w-]+$/.test(id) || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(to) ||
      !from || !subject || /[\r\n]/.test(subject) || !body) throw Error('Bildirim alanlarını kontrol edin.');
-  const result=await transport.sendMail({from,to,subject,text:body,messageId:'<'+id+'@2209b.local>'});
+  const result=await transport.sendMail({from,to,subject,text:body,html:messages.letter(event,'cid:st-logo',process.env.PLATFORM_URL),attachments:[{filename:'logo.png',path:fileURLToPath(new URL('../assets/brand6.png',import.meta.url)),cid:'st-logo'}],messageId:'<'+id+'@2209b.local>'});
   if(!result.accepted?.length)throw Error('SMTP bildirimi kabul etmedi.');
   return result.messageId;
 }

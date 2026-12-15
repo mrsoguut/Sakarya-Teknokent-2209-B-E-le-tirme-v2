@@ -6,29 +6,25 @@
   <title>Sakarya Teknokent | TÜBİTAK 2209-B Eşleştirme Platformu</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/interface.css">
+  <link rel="stylesheet" href="css/v4.css">
+  <link rel="icon" href="assets/favicon.png">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("stTheme")==="dark"?"dark":"light"}catch{}</script>
 </head>
-<body>
-
-<header>
-  <div class="brand">
-    <div class="brand-badge">TÜBİTAK 2209-B</div>
-    <div>
-      <h1>Sanayi Odaklı Proje Eşleştirme</h1>
-      <p>Sakarya Teknokent & Sakarya Üniversitesi</p>
-    </div>
-  </div>
-
-  <div class="account-bar">
-    <div class="active-user-pill" id="activeUserDisplay"></div>
-    <button class="btn-switch-role" onclick="openAuthModal()">Rol değiştir</button>
-  </div>
-</header>
-
-<nav class="nav-bar" id="dynamicNavBar"></nav>
-
-<div class="demo">Demo v0.3 · Veriler bu tarayıcıda saklanır. Yalnızca örnek bilgiler kullanın.</div>
-<main id="dynamicMain"></main>
-
+<body class="landing">
+<div id="splash"><img src="assets/brand7.png" alt="Sakarya Teknokent"><progress aria-label="Yükleniyor"></progress></div>
+<div id="welcome"></div>
+<div id="workspace">
+  <button id="shade" aria-label="Menüyü kapat" onclick="toggleRail()"></button>
+  <aside id="rail">
+    <button class="sideBrand" onclick="goHome()" title="Giriş ekranı"><img alt="Sakarya Teknokent" src="assets/brand7.png"><img alt="Sakarya Teknokent" src="assets/favicon.png"></button>
+    <div class="railTitle">2209-B &nbsp; / &nbsp; YÖNETİM</div>
+    <nav id="dynamicNavBar" aria-label="Panel menüsü"></nav>
+    <div id="activeUserDisplay"></div><div id="sideFoot"></div>
+  </aside>
+  <div id="tools"></div>
+  <main id="dynamicMain"></main>
+  <footer class="siteFoot">Sakarya Teknokent &nbsp; / &nbsp; 2209-B Eşleştirme Platformu · Demo verileri bu tarayıcıda saklanır.</footer>
+</div>
 <!-- BAŞVURU MODALI (AKADEMİSYEN: DİNAMİK ÖĞRENCİ EKLEME + PROJE YÜRÜTÜCÜSÜ SEÇİMİ) -->
 <div class="modal-backdrop" id="applyModal" onclick="if(event.target.id==='applyModal') closeApplyModal()">
   <div class="modal-box" onclick="event.stopPropagation()">
@@ -64,6 +60,10 @@
 <script src="js/files.js"></script>
 <script src="js/dashboard.js"></script>
 <script src="js/export.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/overview.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/logo.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

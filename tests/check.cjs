@@ -6,12 +6,13 @@ let data=null, run, field, selected=[], count=0;
 function boot(){
   const nodes={};
   field=id=>nodes[id]??={value:'',innerHTML:'',classList:{add(){},remove(){}},focus(){}};
-  const ctx=vm.createContext({crypto:require('node:crypto'),Blob,TextEncoder,document:{getElementById:id=>nodes[id]||(id==='applyGroupName'?{focus(){}}:null),addEventListener(){},querySelectorAll:()=>selected},
+  const ctx=vm.createContext({crypto:require('node:crypto'),Blob,TextEncoder,atob,window:{scrollTo(){}},matchMedia:()=>({matches:true}),document:{body:{classList:{remove(){},toggle(){},add(){}}},documentElement:{dataset:{}},getElementById:id=>nodes[id]||(id==='applyGroupName'?{focus(){}}:null),addEventListener(){},querySelectorAll:()=>selected},
     localStorage:{getItem:()=>data,setItem:(k,v)=>data=v,removeItem:()=>data=null},confirm:()=>true,
     setTimeout(){},clearTimeout(){},event:{preventDefault(){}},console});
-  for(const id of ['applyModal','applyModalBody','authModal','authModalBody','activeUserDisplay','dynamicMain','dynamicNavBar','notice'])field(id);
+  for(const id of ['tools','welcome','sideFoot','splash','applyModal','applyModalBody','authModal','authModalBody','activeUserDisplay','dynamicMain','dynamicNavBar','notice'])field(id);
   run=code=>vm.runInContext(code,ctx);
   for(const file of scripts) vm.runInContext(read(file),ctx,{filename:file});
+  run("renderApp()");
 }
 function check(expr){
   assert.ok(run(expr),expr);count++;
@@ -23,7 +24,7 @@ run("review('app-1','rejected_by_admin')");
 check("applications[0].status==='pending_admin'");
 field('admin-note-app-1').value='Yöntemi detaylandırın';
 run("review('app-1','revision')");
-check("applications[0].status==='revision' && byId('dynamicNavBar').innerHTML.includes('Başvurular (0)')");
+check("applications[0].status==='revision' && byId('dynamicNavBar').innerHTML.includes('Başvurular</span><b>0')");
 run("switchRole('academic','acad-1')");
 boot();
 check("activeTab==='acad-topics' && byId('dynamicMain').innerHTML.includes('Ekip oluştur')");
@@ -69,7 +70,7 @@ check("getTopic('top-1').outbox.length>=5");
 run("switchRole('admin');setTab('admin-topics');decideTopic(topics[0].id,true)");
 check("openTopic(topics[0]) && topics[0].outbox[0].to==='firm@example.org'");
 run("setTab('mail');setTab('academics');setTab('admin-companies');setTab('dashboard')");
-check("byId('dynamicMain').innerHTML.includes('Genel bakış')");
+check("byId('tools').innerHTML.includes('Genel bakış')");
 run("resetAllData();switchRole('student')");
 
 for(const query of ['İnşaat','inşaat','insaat','Python','BETONARME','python autocad'])check("findTopics('"+query+"').some(t=>t.id==='top-1')");

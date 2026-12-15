@@ -180,7 +180,7 @@ async function submitAcademicApplication(e){
   if(pendingFile){
     busy=true;
     try{
-      file={key:crypto.randomUUID(),name:pendingFile.name};
+      file={key:crypto.randomUUID?.()||'doc-'+Date.now()+'-'+Math.random(),name:pendingFile.name};
       await fileStore('put',file.key,pendingFile);
     }catch{return notify('Dosya kaydedilemedi. Depolama alanını kontrol edin.',true);}
     finally{busy=false;}

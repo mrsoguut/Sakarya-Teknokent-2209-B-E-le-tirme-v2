@@ -3,8 +3,7 @@ const reportStates=['pending_admin','revision','approved_for_company','matched_b
 function dashboard(){
   const picker=(key,title,list)=>`<select class="form-select" aria-label="${title}" onchange="reportFilter['${key}']=this.value;refreshReport()"><option value="">${title}</option>
     ${list.map(o=>`<option value="${o.id}" ${reportFilter[key]===o.id?'selected':''}>${escapeHtml(o.name)}</option>`).join('')}</select>`;
-  return `<div class="headline"><h2>Genel bakış</h2><div class="actions"><button class="btn btn-outline" onclick="exportExcel()">Excel</button><button class="btn btn-navy" onclick="exportPDF()" title="Yazdır penceresinde PDF olarak kaydet">PDF</button></div></div>
-    <div class="finder">${picker('firm','Tüm firmalar',companies)}${picker('advisor','Tüm akademisyenler',academics)}
+  return `    <div class="finder">${picker('firm','Tüm firmalar',companies)}${picker('advisor','Tüm akademisyenler',academics)}
     ${picker('state','Başvuru durumu',reportStates.map(id=>({id,name:getAppStatusInfo(id).text})))}
     <button class="btn btn-outline" onclick="reportFilter={};reportView='topics';renderApp()">Temizle</button></div>
     <section id="report">${reportHTML()}</section>`;

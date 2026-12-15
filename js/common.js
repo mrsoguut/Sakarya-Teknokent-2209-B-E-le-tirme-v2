@@ -57,7 +57,9 @@
   }
 
   function setTab(tab) {
+    if(tab==='admin-approvals')adminAppFilter='pending_admin';
     activeTab = tab;
+    window.scrollTo(0,0);
     renderApp();
   }
 
@@ -68,10 +70,7 @@
     const pendingCount = applications.filter(a => a.status === 'pending_admin').length;
 
     if (auth.role === 'admin') {
-      userDisp.innerHTML = `<span class="role-tag role-admin">Teknokent Yönetici</span><strong>Sakarya Teknokent</strong>`;
-      nav.innerHTML = `
-        ${[['dashboard','Genel bakış'],['admin-approvals','Başvurular ('+pendingCount+')'],['admin-topics','Konu onayı ('+topics.filter(t=>t.approval==='pending').length+')'],['admin-companies','Firmalar'],['academics','Akademisyenler'],['mail','E-posta']].map(([id,label])=>`<button class="tab-btn ${activeTab===id?'active':''}" onclick="setTab('${id}')">${label}</button>`).join('')}
-      `;
+      return;
     } else if (auth.role === 'academic') {
       const ac = getAcademic(auth.userId);
       const myAppsCount = applications.filter(a => a.academicId === ac.id).length;

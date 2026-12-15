@@ -1,7 +1,8 @@
 function renderAdminViews() {
     const main = document.getElementById('dynamicMain');
 
-    if(activeTab==='dashboard'){main.innerHTML=dashboard();return;}
+    if(activeTab==='dashboard'){main.innerHTML=overview();animateCounts();return;}
+    if(activeTab==='reports'){main.innerHTML=dashboard();return;}
     if(activeTab==='mail'){main.innerHTML=mailPanel();return;}
     if(activeTab==='admin-topics'){main.innerHTML=approvalList();return;}
     if(['admin-companies','academics'].includes(activeTab)){main.innerHTML=directory(activeTab==='academics');return;}
@@ -12,7 +13,7 @@ function renderAdminViews() {
 
       const filteredApps = adminAppFilter === 'all'
         ? applications
-        : applications.filter(a => a.status === adminAppFilter);
+        : applications.filter(a => adminAppFilter==='closed' ? !active(a) : a.status === adminAppFilter);
 
       main.innerHTML = `
         <div class="grid-4">
@@ -36,6 +37,7 @@ function renderAdminViews() {
 
         <div class="toolbar">
           <div class="filter-bar">
+            ${adminAppFilter==='closed'?'<span class="pill pill-navy">Sonuçsuz kapandı</span>':''}
             <button class="filter-chip ${adminAppFilter === 'pending_admin' ? 'active' : ''}" onclick="adminAppFilter='pending_admin'; renderAdminViews();">Onay Bekleyenler (${pendingCount})</button>
             <button class="filter-chip ${adminAppFilter === 'approved_for_company' ? 'active' : ''}" onclick="adminAppFilter='approved_for_company'; renderAdminViews();">Firmaya İletilenler (${approvedCount})</button>
             <button class="filter-chip ${adminAppFilter === 'matched_by_company' ? 'active' : ''}" onclick="adminAppFilter='matched_by_company'; renderAdminViews();">Eşleşenler (${matchedCount})</button>

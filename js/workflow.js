@@ -43,7 +43,8 @@ function companyDecision(id,ok){
   if(saveState()){renderApp();notify(ok?'Eşleşme kaydedildi.':'Başvuru reddedildi.');}
 }
 function queueMail(t,to,subject,note){
-  (t.outbox ||= []).unshift({id:crypto.randomUUID(),to:to||'',subject:'2209-B · '+subject,body:t.title+'\n\n'+note,at:new Date().toISOString()});
+  if(!t.outbox)t.outbox=[];
+  t.outbox.unshift({id:crypto.randomUUID?.()||'demo-'+Date.now()+'-'+t.outbox.length,recipient:academics.find(ac=>ac.email===to)?.name||getCompany(t.companyId).name,firm:getCompany(t.companyId).name,to:to||'',subject:'2209-B · '+subject,body:t.title+'\n\n'+note,at:new Date().toISOString()});
 }
 function onDecision(a,status,note){
   if(status==='pending_admin')return;
@@ -51,11 +52,6 @@ function onDecision(a,status,note){
   queueMail(t,a.email||getAcademic(a.academicId).email,title,a.groupName+' · '+note);
   if(status==='approved_for_company'||status==='matched_by_company')
     queueMail(t,t.contactEmail,status==='matched_by_company'?'Eşleşme kaydedildi':'Yeni başvuru',a.groupName);
-}
-function mailPanel(){
-  const rows=topics.flatMap(t=>t.outbox||[]).sort((a,b)=>b.at.localeCompare(a.at));
-  return `<h2>Bildirimler · ${rows.length}</h2><p class="proposal">Demo ön izlemesi · E-postalar gönderilmez.</p>
-  ${rows.map(r=>`<details class="card"><summary>${escapeHtml(r.subject)} · ${escapeHtml(r.to||'Firma adresi eksik')}</summary><small>${new Date(r.at).toLocaleString('tr-TR')}</small><p style="white-space:pre-line">${escapeHtml(r.body)}</p></details>`).join('')}`;
 }
 function evidence(a){
   return `<p class="proposal">${escapeHtml(a.email||getAcademic(a.academicId).email)} · ${escapeHtml(a.phone||'Telefon belirtilmemiş')}</p>

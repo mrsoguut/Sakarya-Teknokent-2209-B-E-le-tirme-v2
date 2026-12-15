@@ -1,16 +1,20 @@
-# Sakarya Teknokent · 2209-B eşleştirme v0.3
+# Sakarya Teknokent · 2209-B eşleştirme v0.4
 
 Tarayıcıda çalışan bir demodur. Gerçek veri veya kişisel belge kullanmayın. Rol seçici kimlik doğrulamaz. Veriler farklı cihazlar arasında paylaşılmaz. Bu kayıtlar TÜBİTAK'a başvuru oluşturmaz.
 
 ## GitHub ve Vercel
 
-Yeni bir repo için Tam paketini çıkarın. Vercel'in yayımladığı dizinde index.html, css/ ve js/ birlikte olmalı. Framework Preset olarak Other seçilebilir. Statik uygulama için derleme veya npm kurulumu gerekmez. V0.2 kurulu repoya Yama paketini açarak dosyaları aynı yollara kopyalayın. css/base.css ve js/main.js değişmediği için yamada bulunmaz. Her iki paketi bir arada yüklemeyin. server/ dizini ilerideki sunucu çalışması için örnek kod içerir. Statik siteye gizli anahtar veya SMTP parolası koymayın.
+Yeni bir repo için Tam paketini çıkarın. Vercel'in yayımladığı dizinde index.html, assets/, css/ ve js/ birlikte olmalı. Framework Preset olarak Other seçilebilir. Statik uygulama için derleme veya npm kurulumu gerekmez. V0.3 kurulu repoya Yama paketini açarak dosyaları aynı yollara kopyalayın. Her iki paketi bir arada yüklemeyin. server/ dizini ilerideki sunucu çalışması için örnek kod içerir. Statik siteye gizli anahtar veya SMTP parolası koymayın.
 
-Yerel deneme için proje dizininde python -m http.server 8080 --bind 127.0.0.1 çalıştırın. http://127.0.0.1:8080 adresini kullanın. Aynı tarayıcı ve site adresinde v0.2 kayıtları korunur. Yeni örnekler yalnızca temiz depoda görünür. Demo sıfırlama işlemi yerel kayıtları ve ekleri siler. Deneme için ayrı bir tarayıcı profili kullanabilirsiniz.
+Yerel deneme için proje dizininde python -m http.server 8080 --bind 127.0.0.1 çalıştırın. http://127.0.0.1:8080 adresini kullanın. Aynı tarayıcı ve site adresinde v0.3 kayıtları korunur. Yeni örnekler yalnızca temiz depoda görünür. Demo sıfırlama işlemi yerel kayıtları ve ekleri siler. Deneme için ayrı bir tarayıcı profili kullanabilirsiniz.
+
+## Görünüm
+
+Giriş ekranında rolü seçin. Varsayılan açık temadır. Ay veya güneş düğmesiyle yapılan seçim aynı tarayıcıda saklanır. Yönetimde sol menüyü daraltabilirsiniz. Genel bakışta grafik çubuklarına tıklayarak kayıtları inceleyin. Haftalık grafik son kayıt haftasında biter. Genel bakış çıktıları konuları, Raporlar çıktıları seçili liste ve filtreleri kullanır. PDF için yazdırma ekranında arka plan grafiklerini açabilirsiniz.
 
 ## İlk deneme
 
-1. Yönetici ekranında Firmalar veya Akademisyenler kartını seçin. Satırı açarak ilgili konu ve grupları inceleyin. Firma, akademisyen ve durum filtrelerini deneyin. Excel çıktısı gerçek XLSX dosyasıdır. PDF düğmesinden yazdırma penceresini açıp PDF olarak kaydet seçin. Her iki çıktı filtreli özet ve seçili kartın listesini içerir.
+1. Yönetici ekranında Raporlar bölümünde Firmalar veya Akademisyenler kartını seçin. Satırı açarak ilgili konu ve grupları inceleyin. Firma, akademisyen ve durum filtrelerini deneyin. Excel çıktısı gerçek XLSX dosyasıdır. PDF düğmesinden yazdırma penceresini açıp PDF olarak kaydet seçin. Her iki çıktı filtreli özet ve seçili kartın listesini içerir.
 2. İlk firma hesabıyla ilk konuda iki grubu karşılaştırın. Yönetici ön onayındaki üçüncü grup firmaya görünmez. Eşleşme kararıyla konu kapanır. Diğer gruplar, ön onay ve revizyondakiler dahil, aktif listeden kalkar. Geçmişlerini yönetici ve ilgili akademisyen görebilir.
 3. Firma hesabıyla yeni konu açın. Yönetici rolünde Konu onayı sekmesinden inceleyin. Onaydan önce öğrenci ve akademisyen kataloglarında görünmez. Eski konular onaylı kabul edilir.
 4. Akademisyen olarak açık bir konu seçin. Telefon ve e-postayı girin. İsteğe bağlı tek bir PDF, DOCX, XLSX veya PPTX ekleyin (en fazla 10 MB). Dosya IndexedDB'de tutulur. Yeni başvuru ekranında ve revizyonda ek değiştirilebilir. Yönetim ve onay sonrası ilgili firma aynı tarayıcıda dosyayı indirebilir.
