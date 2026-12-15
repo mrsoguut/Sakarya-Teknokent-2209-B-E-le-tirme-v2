@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakarya Teknokent | TÜBİTAK 2209-B Eşleştirme Platformu</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/interface.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-badge">TÜBİTAK 2209-B</div>
+    <div>
+      <h1>Sanayi Odaklı Proje Eşleştirme</h1>
+      <p>Sakarya Teknokent & Sakarya Üniversitesi</p>
+    </div>
+  </div>
+
+  <div class="account-bar">
+    <div class="active-user-pill" id="activeUserDisplay"></div>
+    <button class="btn-switch-role" onclick="openAuthModal()">Rol değiştir</button>
+  </div>
+</header>
+
+<nav class="nav-bar" id="dynamicNavBar"></nav>
+
+<div class="demo">Demo · Veriler bu tarayıcıda saklanır. Yalnızca örnek bilgiler kullanın.</div>
+<main id="dynamicMain"></main>
+
+<!-- BAŞVURU MODALI (AKADEMİSYEN: DİNAMİK ÖĞRENCİ EKLEME + PROJE YÜRÜTÜCÜSÜ SEÇİMİ) -->
+<div class="modal-backdrop" id="applyModal" onclick="if(event.target.id==='applyModal') closeApplyModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="card-title">
+      <span>Eşleşme talebi</span>
+      <button onclick="closeApplyModal()" style="border:none; background:none; font-size:20px; cursor:pointer; color:var(--muted);">✕</button>
+    </div>
+    <div id="applyModalBody"></div>
+  </div>
+</div>
+
+<!-- ROL / HESAP SEÇİMİ MODALI -->
+<div class="modal-backdrop" id="authModal" onclick="if(event.target.id==='authModal') closeAuthModal()">
+  <div class="modal-box" style="max-width:600px;" onclick="event.stopPropagation()">
+    <div class="card-title">
+      <span>Rol / Hesap Seçimi</span>
+      <button onclick="closeAuthModal()" style="border:none; background:none; font-size:20px; cursor:pointer; color:var(--muted);">✕</button>
+    </div>
+    <div class="role-login-grid" id="authModalBody"></div>
+  </div>
+</div>
+
+<div role="status" id="notice" hidden></div>
+<script src="js/demo.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/academic.js"></script>
+<script src="js/application.js"></script>
+<script src="js/company.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

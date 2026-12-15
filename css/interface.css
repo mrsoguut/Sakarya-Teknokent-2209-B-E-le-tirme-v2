@@ -1,0 +1,55 @@
+:root{--navy:#112f52;--primary:#08769d;--emerald:#08795f;--amber:#ab5807;--muted:#52657a;--bg:#f4f7fa;--border:#dce5ed;--shadow:0 3px 10px #122c4e06}
+header,.nav-bar{padding-inline:max(24px,calc((100vw - 1272px)/2))}
+.brand-badge{background:#ffffff14;border:1px solid #ffffff4d}
+.demo{text-align:center;background:#e9eff5;color:#425972;font-size:12px;padding:5px 12px}
+main{margin-top:20px;overflow-wrap:anywhere}
+h2{font-size:21px;color:var(--navy)}
+h3{font-size:16px;color:var(--navy);line-height:1.4}
+.headline,.finder{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:space-between}
+.headline{margin-bottom:10px}
+.finder{margin:14px 0 10px}
+.finder input{flex:2 1 230px}
+.finder select{flex:1 1 165px;min-width:0;text-overflow:ellipsis}
+.count,.proposal,.history{font-size:13px;margin:9px 0 14px;color:var(--muted)}
+.skill{background:#edfafb;color:#066575;border-color:#c1eaec}
+summary{cursor:pointer;color:var(--navy);font-weight:600}
+.history p{padding:5px 0}
+.history{border-top:1px solid var(--border);padding-top:10px}
+.app-review-card>summary{display:block;position:relative;padding-right:34px}
+.app-review-card>summary::after{content:'+';position:absolute;right:0;top:4px;font-size:20px;text-align:center;border-radius:50%;width:30px;background:#eff5fa}
+.app-review-card[open]>summary::after{content:'−'}
+.app-review-card[open]>summary{padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.app-review-card small{display:block;font-weight:400;color:var(--muted);margin-top:6px}
+.app-review-card .headline{justify-content:flex-start;font-size:13px;margin-bottom:5px}
+#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#063e41;color:white;z-index:99;box-shadow:0 5px 20px #112f5230;border-radius:10px;width:max-content;max-width:94vw;font-size:14px}
+#notice.error{background:#9a3030}
+.option{margin-bottom:12px}
+:focus-visible{outline:3px solid #159cc9;outline-offset:3px}
+.split-layout>*,.grid-cards>*,.two-col>*,.form-grid-3>*,.form-grid-2>*{min-width:0}
+.pill,.btn,.tag-item,.support-chip{white-space:normal;max-width:100%}
+.modal-backdrop{top:0;left:0;bottom:0;right:0}
+.modal-box{overflow-wrap:anywhere}
+@media(max-width:700px){
+  header{padding:14px;gap:10px}
+  .brand h1{font-size:15px}
+  .brand-badge{font-size:11px;min-width:75px;text-align:center}
+  .account-bar{width:100%;justify-content:space-between;gap:6px}
+  .active-user-pill{font-size:12px;flex-wrap:wrap;gap:5px;padding:6px}
+  .nav-bar{padding:0 8px}
+  .tab-btn{padding:12px 9px}
+  main{padding:0 12px 56px;margin-top:14px}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .kpi{padding:12px}
+  .kpi-label{font-size:10px}
+  .kpi-value{font-size:18px}
+  .card,.entity-card,.app-review-card,.modal-box{padding:14px}
+  .student-card-row,.card-title,.form-label,.admin-company-banner{flex-wrap:wrap}
+  .modal-backdrop{padding:8px}
+  .form-input,.form-select,.form-textarea{font-size:16px;max-width:100%;min-width:0!important}
+  .grid-cards,.split-layout,.two-col{grid-template-columns:minmax(0,1fr);gap:12px}
+  .finder select{flex-basis:46%}
+  .finder input{flex-basis:100%}
+  .filter-bar{gap:6px}
+  .filter-chip{font-size:12px;padding:7px 10px}
+}
+.queue{margin-bottom:14px} [hidden]{display:none!important}
