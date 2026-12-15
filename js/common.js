@@ -13,6 +13,8 @@
   }
 
   function getAppStatusInfo(status) {
+    if(status==='archived')return {text:'Diğer grup seçildi',cls:'pill-navy'};
+    if(status==='company_rejected')return {text:'Firma reddetti',cls:'pill-rose'};
     if (status === 'pending_admin') return { text: 'Teknokent Ön Onayı Bekliyor', cls: 'pill-amber' };
     if (status === 'approved_for_company') return { text: 'Firmaya İletildi', cls: 'pill-blue' };
     if (status === 'matched_by_company') return { text: '✓ Eşleşti', cls: 'pill-green' };
@@ -33,7 +35,7 @@
     adminAppFilter = 'pending_admin';
     auth = { role, userId };
     if (role === 'admin') {
-      activeTab = targetTab || 'admin-approvals';
+      activeTab = targetTab || 'dashboard';
     } else if (role === 'academic') {
       const ac = getAcademic(userId);
       auth.userId = ac.id;
@@ -68,17 +70,15 @@
     if (auth.role === 'admin') {
       userDisp.innerHTML = `<span class="role-tag role-admin">Teknokent Yönetici</span><strong>Sakarya Teknokent</strong>`;
       nav.innerHTML = `
-        <button class="tab-btn ${activeTab === 'admin-approvals' ? 'active' : ''}" onclick="setTab('admin-approvals')">Başvuru Ön Onay (${pendingCount} Bekleyen)</button>
-        <button class="tab-btn ${activeTab === 'admin-topics' ? 'active' : ''}" onclick="setTab('admin-topics')">Tüm 2209-B Konuları (${topics.length})</button>
-        <button class="tab-btn ${activeTab === 'admin-companies' ? 'active' : ''}" onclick="setTab('admin-companies')">Firmalar (${companies.length})</button>
+        ${[['dashboard','Genel bakış'],['admin-approvals','Başvurular ('+pendingCount+')'],['admin-topics','Konu onayı ('+topics.filter(t=>t.approval==='pending').length+')'],['admin-companies','Firmalar'],['academics','Akademisyenler'],['mail','E-posta']].map(([id,label])=>`<button class="tab-btn ${activeTab===id?'active':''}" onclick="setTab('${id}')">${label}</button>`).join('')}
       `;
     } else if (auth.role === 'academic') {
       const ac = getAcademic(auth.userId);
       const myAppsCount = applications.filter(a => a.academicId === ac.id).length;
       userDisp.innerHTML = `<span class="role-tag role-academic">Akademisyen</span><strong>${escapeHtml(ac.name)}</strong>`;
       nav.innerHTML = `
-        <button class="tab-btn ${activeTab === 'acad-topics' ? 'active' : ''}" onclick="setTab('acad-topics')">Başvuruya Açık Konular (${topics.filter(t => !t.isClosed).length})</button>
-        <button class="tab-btn ${activeTab === 'acad-apps' ? 'active' : ''}" onclick="setTab('acad-apps')">Başvurularım & Notlar (${myAppsCount})</button>
+        <button class="tab-btn ${activeTab === 'acad-topics' ? 'active' : ''}" onclick="setTab('acad-topics')">Başvuruya Açık Konular (${topics.filter(openTopic).length})</button>
+        <button class="tab-btn ${activeTab === 'acad-apps' ? 'active' : ''}" onclick="setTab('acad-apps')">Başvurularım (${quota(auth.userId)}/5)</button>
       `;
     } else if (auth.role === 'company') {
       const comp = getCompany(auth.userId);
@@ -86,12 +86,12 @@
       userDisp.innerHTML = `<span class="role-tag role-company">Firma</span><strong>${escapeHtml(comp.name)}</strong>`;
       nav.innerHTML = `
         <button class="tab-btn ${activeTab === 'comp-topics' ? 'active' : ''}" onclick="setTab('comp-topics')">2209-B Konularım & Başvurular (${myTopics.length})</button>
-        <button class="tab-btn tab-highlight ${activeTab === 'comp-new-topic' ? 'active' : ''}" onclick="setTab('comp-new-topic')">+ Yeni Konu Yayınla</button>
+        <button class="tab-btn tab-highlight ${activeTab === 'comp-new-topic' ? 'active' : ''}" onclick="setTab('comp-new-topic')">+ Yeni konu</button>
       `;
     } else if (auth.role === 'student') {
       userDisp.innerHTML = `<span class="role-tag role-student">Öğrenci</span><strong>SAÜ Öğrenci Görünümü</strong>`;
       nav.innerHTML = `
-        <button class="tab-btn active" onclick="setTab('student-topics')">Başvuruya Açık 2209-B Konuları (${topics.filter(t => !t.isClosed).length})</button>
+        <button class="tab-btn active" onclick="setTab('student-topics')">Başvuruya Açık 2209-B Konuları (${topics.filter(openTopic).length})</button>
       `;
     }
   }

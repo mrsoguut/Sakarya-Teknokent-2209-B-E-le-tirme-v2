@@ -1,7 +1,7 @@
 // Tarayıcıya özgü demo deposu. Önceki sürümün anahtarı korunur.
 let companies=[],academics=[],topics=[],applications=[],auth;
 let activeTab,adminAppFilter='pending_admin',compSelectedTopicId=null;
-const home={admin:'admin-approvals',academic:'acad-topics',company:'comp-topics',student:'student-topics'};
+const home={admin:'dashboard',academic:'acad-topics',company:'comp-topics',student:'student-topics'};
 const byId=id=>document.getElementById(id);
 const getCompany=id=>companies.find(c=>c.id===id);
 const getAcademic=id=>academics.find(a=>a.id===id);
@@ -28,6 +28,14 @@ function install(data){
   for (const a of applications) {
     if(a.status==='rejected_by_admin' && a.adminNote==='Teknokent ön incelemesi tamamlandı, firmaya iletildi.')
       a.adminNote='Önceki sürümde kaydedilen ret gerekçesi doğrulanamadı.';
+  }
+  for(const t of topics){
+    if(matched(t.id)){
+      t.isClosed=true;
+      for(const a of applications.filter(a=>a.topicId===t.id && active(a)&&a.status!=='matched_by_company')){
+        a.status='archived'; a.companyNote='Konu önceki sürümde eşleşti.';
+      }
+    }
   }
   if(!auth || !Object.prototype.hasOwnProperty.call(home,auth.role) || (auth.role==='company'&&!getCompany(auth.userId)) ||
       (auth.role==='academic'&&!getAcademic(auth.userId))) auth={role:'student',userId:null};
@@ -62,10 +70,13 @@ function saveState(){
 function resetAllData(){
   if(!confirm('Bu tarayıcıdaki tüm demo değişiklikleri silinsin mi?')) return;
   try{localStorage.removeItem(STORAGE_KEY);}catch(e){return notify('Sıfırlama başarısız.',true);}
+  if(typeof indexedDB!=='undefined')fileStore('clear').catch(()=>notify('Belge deposu temizlenemedi.',true));
+  reportFilter={};reportView="topics";
   blocked=false;adminAppFilter='pending_admin';loadState();renderApp();notify('Demo sıfırlandı.');
 }
 function transition(app,status,note){
   app.status=status;
+  onDecision(app,status,note);
   app.history=(app.history||[]).concat([{status,note,at:new Date().toISOString()}]);
 }
 function historyPanel(app){

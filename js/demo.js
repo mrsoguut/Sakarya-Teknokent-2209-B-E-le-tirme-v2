@@ -188,3 +188,10 @@ const STORAGE_KEY = 'sau_teknokent_2209b_v3';
       companyNote: ''
     }
   ];
+
+// Beş konu sınırını test edebilmek için iki ek örnek.
+DEFAULT_TOPICS.push(
+  {id:'top-5',companyId:'comp-3',title:'Üretim hattında enerji tüketimi tahmini',category:'Enerji',summary:'Sayaç verilerinden vardiya bazında tüketim tahmini.',departments:['Endüstri Mühendisliği'],teamSize:'1–3 Öğrenci',requiredSkills:['SQL'],supports:['Saha & Veri Seti Erişimi'],isClosed:false},
+  {id:'top-6',companyId:'comp-4',title:'Depo içi malzeme akışı analizi',category:'Lojistik',summary:'Konum kayıtları ile malzeme hareketlerinin modellenmesi.',departments:['Endüstri Mühendisliği'],teamSize:'1–2 Öğrenci',requiredSkills:['Simülasyon'],supports:['Sanayi Danışmanı Mentörlüğü'],isClosed:false}
+);
+DEFAULT_TOPICS.forEach(t=>t.contactEmail=t.companyId+'@example.org');

@@ -5,6 +5,8 @@ function limits(topic) {
   return [lo,Math.min(hi || lo,5)];
 }
 function closeApplyModal(){
+  if(busy) return;
+  pendingFile=null; removeFile=false;
   byId('applyModal').classList.remove('open');
   byId('applyModalBody').innerHTML='';
   modalStudents=[];
@@ -17,7 +19,9 @@ function openApplyModal(topicId,id=null){
   editingId=id;
   const app=editing();
   if (id && (app?.status!=='revision'||app.academicId!==auth.userId||app.topicId!==topicId)) return;
-  if(!id && topic.isClosed) return notify('Konu yeni taleplere kapalı.',true);
+  const issue=eligibility(topicId,auth.userId,[],id);
+  if(issue) return notify(issue,true);
+  if(matched(topicId)||(!id && !openTopic(topic))) return notify('Konu yeni taleplere kapalı.',true);
   modalTopicId=topicId;
   modalStudents=app ? app.students.map(st=>({...st})) :
     Array.from({length:limits(topic)[0]},(_,i)=>({fullName:'',dept:'',grade:'4. Sınıf',phone:'',email:'',isLead:i===0}));
@@ -76,6 +80,15 @@ function openApplyModal(topicId,id=null){
       </div>
 
       <form onsubmit="submitAcademicApplication(event)">
+        <div class="form-grid-2 form-group">
+          <label>Danışman e-postası *<input required class="form-input" type="email" id="advisorEmail" value="${escapeHtml(byId('advisorEmail')?.value??editing()?.email??ac.email)}"></label>
+          <label>Danışman telefonu *<input required class="form-input" type="tel" id="advisorPhone" value="${escapeHtml(byId('advisorPhone')?.value??editing()?.phone??ac.phone??'')}"></label>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ek belge · PDF, DOCX, XLSX, PPTX · En fazla 10 MB</label>
+          <input type="file" accept=".pdf,.docx,.xlsx,.pptx" onchange="selectAttachment(this)">
+          ${pendingFile||(!removeFile&&editing()?.file)?`<p>Ek · ${escapeHtml((pendingFile||editing().file).name)} <button class="btn btn-outline btn-sm" type="button" onclick="syncModalStudentInputs();pendingFile=null;removeFile=true;renderApplyModalContent()">Kaldır</button></p>`:''}
+        </div>
         <div class="form-group">
           <label class="form-label">Proje Grubu Adı *</label>
           <input type="text" id="applyGroupName" class="form-input" value="${escapeHtml(currentGroupName)}" required />
@@ -148,27 +161,44 @@ function teamError(team,topic) {
   }
   return '';
 }
-function submitAcademicApplication(e){
+async function submitAcademicApplication(e){
   e.preventDefault();
   const topic=getTopic(modalTopicId), old=editing();
-  if(!topic || auth.role!=='academic' || (!editingId && topic.isClosed)) return;
+  if(busy||!topic || matched(topic.id) || auth.role!=='academic' || (!editingId && !openTopic(topic))) return;
   if(editingId && (old?.status!=='revision'||old.academicId!==auth.userId||old.topicId!==topic.id)) return;
   syncModalStudentInputs();
   const students=modalStudents.map(s=>Object.fromEntries(Object.entries(s).map(([k,v])=>[k,typeof v==='string'?v.trim():v])));
-  const error=teamError(students,topic);
+  const error=teamError(students,topic)||eligibility(topic.id,auth.userId,students,editingId);
   if(error) return notify(error,true);
   const groupName=byId('applyGroupName').value.trim(), projectProposalNote=byId('applyProposalNote').value.trim();
   if(!groupName||!projectProposalNote) return notify('Grup adı ve yöntem özeti gereklidir.',true);
   const note=byId('applyInitialAcadNote').value.trim();
+  const email=byId('advisorEmail').value.trim(),phone=byId('advisorPhone').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||! /^(?:0?\d{10}|\+[1-9]\d{7,14})$/.test(phone.replace(/[\s()\-]/g,'')))return notify('Danışman e-postası ve telefonu geçerli olmalı.',true);
+  const previous=old?.file;
+  let file=removeFile?null:previous;
+  if(pendingFile){
+    busy=true;
+    try{
+      file={key:crypto.randomUUID(),name:pendingFile.name};
+      await fileStore('put',file.key,pendingFile);
+    }catch{return notify('Dosya kaydedilemedi. Depolama alanını kontrol edin.',true);}
+    finally{busy=false;}
+  }
+  Object.assign(getAcademic(auth.userId),{email,phone});
   const app=old || {id:'app-'+Date.now(),topicId:topic.id,academicId:auth.userId,academicNotes:[],companyNote:'',createdAt:new Date().toISOString()};
   if(old) {
     app.versions=(app.versions||[]).concat([{groupName:old.groupName,students:old.students,proposal:old.projectProposalNote,date:old.submittedAt}]);
   }
   if(note) app.academicNotes.push({id:'an-'+Date.now(),text:note,createdAt:formatNowTr()});
-  Object.assign(app,{groupName,students,projectProposalNote,submittedAt:formatNowTr(),adminNote:'',adminReviewedAt:''});
+  Object.assign(app,{email,phone,file,groupName,students,projectProposalNote,submittedAt:formatNowTr(),adminNote:'',adminReviewedAt:''});
   transition(app,'pending_admin',old?'Düzenlendi ve yeniden gönderildi':'Talep oluşturuldu');
   if(!old) applications.unshift(app);
-  if(!saveState()) return;
+  if(!saveState()){
+    if(file && file!==previous)fileStore('delete',file.key).catch(()=>{});
+    return;
+  }
+  if(previous&&previous!==file)fileStore('delete',previous.key).catch(()=>notify('Eski ek silinemedi.',true));
   closeApplyModal();
   setTab('acad-apps');
   notify('Talep Teknokent incelemesine gönderildi.');

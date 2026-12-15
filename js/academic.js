@@ -9,7 +9,7 @@ function renderAcademicViews() {
 
       main.innerHTML = `
         <div class="card">
-          <div class="card-title">Başvurularım ve Notlar (${myApps.length})</div>
+          <div class="card-title">Başvurularım (${quota(ac.id)}/5)</div>
           <div class="card-sub">Her başvuruya eklediğiniz notlar Teknokent ön incelemesinde ve onay sonrasında firmada görünür.</div>
 
           ${myApps.length === 0
@@ -48,7 +48,7 @@ function renderAcademicViews() {
 
 
                     <p class="proposal">${escapeHtml(app.projectProposalNote)}</p>
-                    ${historyPanel(app)}
+                    ${evidence(app)}${historyPanel(app)}
                     ${app.status==='revision'?`<button class="btn btn-navy" onclick="openApplyModal('${topic.id}','${app.id}')">Düzenle ve yeniden gönder</button>`:''}
                     <div class="acad-notes-box">
                       <strong style="color:var(--purple); font-size:12px;">Notlarım (${notes.length})</strong>

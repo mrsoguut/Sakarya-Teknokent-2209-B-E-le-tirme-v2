@@ -1,45 +1,34 @@
-# Sakarya Teknokent · 2209-B Eşleştirme v0.2
+# Sakarya Teknokent · 2209-B eşleştirme v0.3
 
-Bu sürüm tarayıcıda çalışan bir prototiptir. Gerçek kişi bilgisi kullanmayın. Rol değiştirme demo amaçlıdır. Oturum doğrulama, sunucu yetkilendirmesi, ortak veri tabanı ve e-posta gönderimi yoktur. Buradaki talep resmî TÜBİTAK başvurusu yerine geçmez.
+Tarayıcıda çalışan bir demodur. Gerçek veri veya kişisel belge kullanmayın. Rol seçici kimlik doğrulamaz. Veriler farklı cihazlar arasında paylaşılmaz. Bu kayıtlar TÜBİTAK'a başvuru oluşturmaz.
 
 ## GitHub ve Vercel
 
-1. Önceki sürümü Git geçmişinde koruyun. Mevcut repoda yeni bir dal açarak ön izlemeyi deneyebilirsiniz.
-2. Tek bir ZIP paketini çıkarın. Vercel'in yayınladığı dizine index.html dosyasını, css ve js klasörlerini birlikte kopyalayın. Klasör adlarını ve iç yapılarını koruyun. Önceki uygulama aynı dizinde index.html ise yeni dosyayla değiştirin. Eski index.html.html dosyası bu sürümde kullanılmıyor. Başka bir uygulamanın ana sayfasının üzerine yazmayın.
-3. GitHub'a tek commit ile yükleyin. Proje düz HTML, CSS ve JavaScript kullanır. Derleme ve paket kurulumu gerekmez. Git entegrasyonu açıksa Vercel ön izleme adresinde kontrol edip üretim dalına birleştirin.
-4. Yama paketi yalnızca çalışma dosyalarını içerir. İlk modüler sürüm olduğu için bu dosyaların tümü gereklidir. Tam paket ayrıca bu kılavuzu ve tests/check.cjs dosyasını içerir. İki paketi üst üste yüklemeniz gerekmez.
+Yeni bir repo için Tam paketini çıkarın. Vercel'in yayımladığı dizinde index.html, css/ ve js/ birlikte olmalı. Framework Preset olarak Other seçilebilir. Statik uygulama için derleme veya npm kurulumu gerekmez. V0.2 kurulu repoya Yama paketini açarak dosyaları aynı yollara kopyalayın. css/base.css ve js/main.js değişmediği için yamada bulunmaz. Her iki paketi bir arada yüklemeyin. server/ dizini ilerideki sunucu çalışması için örnek kod içerir. Statik siteye gizli anahtar veya SMTP parolası koymayın.
 
-## Yerel kullanım
-
-VS Code Live Server ile index.html dosyasını açın veya proje dizininde Python 3 ile çalıştırın.
-
-    python -m http.server 8080 --bind 127.0.0.1
-
-Tarayıcıda http://127.0.0.1:8080 adresini açın. Testler için Node.js 20 veya üzerinde proje dizininde aşağıdaki komutu çalıştırın.
-
-    node tests/check.cjs
-
-Bu kontroller bellek içi tarayıcı taklidiyle iş kurallarını sınar. Gerçek cihazlarda görsel test ayrıca yapılmalıdır.
+Yerel deneme için proje dizininde python -m http.server 8080 --bind 127.0.0.1 çalıştırın. http://127.0.0.1:8080 adresini kullanın. Aynı tarayıcı ve site adresinde v0.2 kayıtları korunur. Yeni örnekler yalnızca temiz depoda görünür. Demo sıfırlama işlemi yerel kayıtları ve ekleri siler. Deneme için ayrı bir tarayıcı profili kullanabilirsiniz.
 
 ## İlk deneme
 
-- Yönetici panelinde bekleyen kartı açın. Bir gerekçe yazıp revizyon isteyin.
-- Rol değiştir üzerinden ilk akademisyeni seçin. Başvurularım bölümünde talebi düzenleyin ve yeniden gönderin.
-- Yönetici olarak onaylayın. İlk firma hesabında talebi inceleyin. Konuyu yeni başvurulara kapatma seçeneği isteğe bağlıdır. Mevcut başvurular silinmez.
-- Öğrenci panelinde insaat, Python ve bölüm filtrelerini deneyin. Öğrenci doğrudan başvuru yapamaz.
-- Firma ve akademisyen panelinde sayfayı yenileyin. Mobil cihazda tabloyu yatay kaydırın.
+1. Yönetici ekranında Firmalar veya Akademisyenler kartını seçin. Satırı açarak ilgili konu ve grupları inceleyin. Firma, akademisyen ve durum filtrelerini deneyin. Excel çıktısı gerçek XLSX dosyasıdır. PDF düğmesinden yazdırma penceresini açıp PDF olarak kaydet seçin. Her iki çıktı filtreli özet ve seçili kartın listesini içerir.
+2. İlk firma hesabıyla ilk konuda iki grubu karşılaştırın. Yönetici ön onayındaki üçüncü grup firmaya görünmez. Eşleşme kararıyla konu kapanır. Diğer gruplar, ön onay ve revizyondakiler dahil, aktif listeden kalkar. Geçmişlerini yönetici ve ilgili akademisyen görebilir.
+3. Firma hesabıyla yeni konu açın. Yönetici rolünde Konu onayı sekmesinden inceleyin. Onaydan önce öğrenci ve akademisyen kataloglarında görünmez. Eski konular onaylı kabul edilir.
+4. Akademisyen olarak açık bir konu seçin. Telefon ve e-postayı girin. İsteğe bağlı tek bir PDF, DOCX, XLSX veya PPTX ekleyin (en fazla 10 MB). Dosya IndexedDB'de tutulur. Yeni başvuru ekranında ve revizyonda ek değiştirilebilir. Yönetim ve onay sonrası ilgili firma aynı tarayıcıda dosyayı indirebilir.
+5. Yönetici rolünde Başvurular bölümünden revizyon isteyin. Akademisyen aynı başvuruyu düzenleyip yeniden gönderebilir. Yönetim ve firma kararları E-posta sekmesinde otomatik taslak oluşturur. Eski firma kayıtlarında adres eksik olabilir.
 
-## Kapsam ve veri
+## Sayım kuralları
 
-Önceki sau_teknokent_2209b_v3 anahtarı kullanılır. Aynı tarayıcı profili ve aynı site adresinde uyumlu kayıtlar tekrar açılır. Ön izleme adresinin verileri ayrı tutulur. Geçmiş hareketler yeni işlemlerden itibaren kaydedilir. Demo sıfırlama yerel değişiklikleri siler. Eşzamanlı düzenleme yerine tek sekme kullanın.
+- Öğrencinin tek aktif kaydı ekipteki rolünden bağımsız olarak e-postası üzerinden denetlenir. Canlı sürüm için sabit öğrenci kimliği gerekir.
+- Akademisyen aynı anda en fazla 5 farklı konuya, her birine bir aktif grupla başvurabilir. Revizyon ve eşleşme hakkı kullanımda tutar. Yönetim reddi, firma reddi ve diğer grubun seçilmesi hakkı geri verir.
+- Toplam konu, ön onay bekleyen ve reddedilenler dahil tüm konu kayıtlarıdır. Başvuruya açık kartı o an erişilebilen konuları sayar. Başvuru kartı geçmiş kayıtları dahil eder. Eşleşen proje kartı seçilen grupları sayar. Konu açan firma ile başvuran akademisyen tekilleştirilir. Filtre yokken dizinler tüm kayıtları gösterir.
+- Dönem yönetimi henüz eklenmedi. Bir önceki sürümde birden fazla eşleşme kesinleştirilmişse geçerli olanı yönetimin belirlemesi gerekir. Mevcut eşleşmeler kendiliğinden silinmez.
 
-Firma ekip büyüklüğünü 1–5 aralığında seçebilir. Aynı ekipte yinelenen e-posta engellenir. Başka bir eşleşmede aynı e-posta varsa firma kararında uyarı çıkar. Çoklu başvuru ve firma kontenjanı için kesin kurallar uygulanmaz. Bir konuyu kapatmak yeni talepleri durdurur, açık revizyonların yanıtlanmasına izin verir.
+## E-posta ve canlı kullanım
 
-## Kod düzeni
+Demo bildirimleri tarayıcıda ön izleme içindir. Hiçbir demo kaydını gerçek gönderime aktarmayın. server/mail.mjs sunucu tarafında kullanılabilecek SMTP işçi taslağıdır. Bağımsız bir sunucu projesinde nodemailer kurulması, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS ve SMTP_FROM sunucu değişkenlerinin tanımlanması gerekir. Sunucuda yetkilendirilmiş karar ile doğrulanmış alıcıya ait bildirim aynı veri tabanı işlemi içinde kaydedilmelidir. Güvenilir kalıcı kuyrukta claim, sent, failed işlevleri ve zamanlayıcı henüz bağlı değildir. Gönderim bu sürümde etkin değildir.
 
-- css/base.css ve css/interface.css temel ve duyarlı görünümü tanımlar.
-- js/demo.js örnek kayıtları, js/store.js tarayıcı kaydını ve işlem geçmişini yönetir.
-- js/common.js rol seçimini ve menüyü, js/main.js başlangıç akışını yönetir.
-- js/catalog.js öğrenci ve akademisyen konu aramasını içerir.
-- js/admin.js, js/company.js ve js/academic.js panel davranışlarını yönetir.
-- js/application.js ekip formunu, doğrulamayı ve revizyonları yönetir.
+Gerçek kullanımdan önce merkezi kimlik, sunucu tarafı yetkilendirme, eşzamanlı kararları denetleyen veri tabanı kuralları, dosya doğrulama ve erişim kontrollü belge depolama gerekir.
+
+## Test
+
+Node.js 20+ ile node tests/check.cjs ve node tests/mail.mjs komutlarını çalıştırın. Testler bellekte tarayıcı ve SMTP taklidi kullanır. Tarayıcıda dosya ekleme, mobil görünüm, yazdırma ve gerçek e-posta teslimini doğrulamaz.

@@ -6,7 +6,7 @@ function normalizeText(text){
 function findTopics(query='',dept='',skill='',support=''){
   const terms=normalizeText(query).split(/\s+/);
   return topics.filter(t=>{
-    if(t.isClosed || (dept&&!t.departments.includes(dept)) ||
+    if(!openTopic(t) || (dept&&!t.departments.includes(dept)) ||
        (skill&&!t.requiredSkills.includes(skill)) || (support&&!t.supports.includes(support))) return false;
     const data=normalizeText([getCompany(t.companyId).name,t.title,t.category,t.summary,
       ...t.departments,...t.requiredSkills,...t.supports].join(' '));
@@ -15,7 +15,7 @@ function findTopics(query='',dept='',skill='',support=''){
 }
 function catalog(){
   function select(field,label){
-    const options=[...new Set(topics.filter(t=>!t.isClosed).flatMap(t=>t[field]))].sort((a,b)=>a.localeCompare(b,'tr'));
+    const options=[...new Set(topics.filter(openTopic).flatMap(t=>t[field]))].sort((a,b)=>a.localeCompare(b,'tr'));
     return `<select class="form-select" name="${field}" aria-label="${label}"><option value="">${label}</option>
     ${options.map(x=>`<option>${escapeHtml(x)}</option>`).join('')}</select>`;
   }
@@ -34,7 +34,7 @@ function filterCatalog(form){
 function cards(list){
   return `<p aria-live="polite" class="count">${list.length?list.length+' konu':'Sonuç bulunamadı. Filtreleri temizleyip tekrar deneyin.'}</p>
   <div class="grid-cards">${list.map(t=>{
-    const count=applications.filter(a=>a.topicId===t.id && a.academicId===auth.userId).length;
+    const count=applications.filter(a=>a.topicId===t.id && a.academicId===auth.userId && active(a)).length;
     return `<article class="entity-card">
       <div>
         <div class="headline"><span class="pill pill-navy">${escapeHtml(getCompany(t.companyId).name)}</span>
@@ -46,7 +46,7 @@ function cards(list){
         <details class="history"><summary>Firma destekleri (${t.supports.length})</summary>
         ${t.supports.map(sp=>`<p>✓ ${escapeHtml(sp)}</p>`).join('')}</details>
       </div>
-      ${auth.role==='academic'?`<button class="btn btn-emerald" onclick="openApplyModal('${t.id}')">${count?'Yeni grup ekle · '+count+' talep mevcut':'Ekip oluştur ve başvur'}</button>`:
+      ${auth.role==='academic'?`<button class="btn btn-emerald" ${count||quota(auth.userId)>=5?"disabled":""} onclick="openApplyModal('${t.id}')">${count?'Aktif başvuru var':quota(auth.userId)>=5?'Başvuru sınırı dolu':'Ekip oluştur ve başvur'}</button>`:
       `<button class="btn btn-navy" onclick="studentCopyTopicInfo('${t.id}')">Danışman için bilgileri kopyala</button>`}
     </article>`;
   }).join('')}</div>`;
@@ -54,7 +54,7 @@ function cards(list){
 function renderStudentViews(){byId('dynamicMain').innerHTML=catalog();}
 async function studentCopyTopicInfo(id){
   const t=getTopic(id);
-  if(!t||t.isClosed)return;
+  if(!t||!openTopic(t))return;
   const text=['2209-B Eşleşme Talebi',getCompany(t.companyId).name,t.title,t.summary,
     'Destekler: '+t.supports.join(', '),'Ad soyad:','Bölüm ve sınıf:','E-posta:','Telefon:','Proje yürütücüsü:'].join('\n');
   try{await navigator.clipboard.writeText(text);notify('Konu bilgileri kopyalandı.');}

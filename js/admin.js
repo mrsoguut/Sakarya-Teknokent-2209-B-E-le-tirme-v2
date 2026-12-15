@@ -1,6 +1,10 @@
 function renderAdminViews() {
     const main = document.getElementById('dynamicMain');
 
+    if(activeTab==='dashboard'){main.innerHTML=dashboard();return;}
+    if(activeTab==='mail'){main.innerHTML=mailPanel();return;}
+    if(activeTab==='admin-topics'){main.innerHTML=approvalList();return;}
+    if(['admin-companies','academics'].includes(activeTab)){main.innerHTML=directory(activeTab==='academics');return;}
     if (activeTab === 'admin-approvals') {
       const pendingCount = applications.filter(a => a.status === 'pending_admin').length;
       const approvedCount = applications.filter(a => a.status === 'approved_for_company').length;
@@ -36,7 +40,7 @@ function renderAdminViews() {
             <button class="filter-chip ${adminAppFilter === 'approved_for_company' ? 'active' : ''}" onclick="adminAppFilter='approved_for_company'; renderAdminViews();">Firmaya İletilenler (${approvedCount})</button>
             <button class="filter-chip ${adminAppFilter === 'matched_by_company' ? 'active' : ''}" onclick="adminAppFilter='matched_by_company'; renderAdminViews();">Eşleşenler (${matchedCount})</button>
 
-            ${['revision','rejected_by_admin'].map(st => `<button class="filter-chip ${adminAppFilter===st?'active':''}" onclick="adminAppFilter='${st}';renderAdminViews()">${getAppStatusInfo(st).text} (${applications.filter(a=>a.status===st).length})</button>`).join('')}
+            ${['revision','rejected_by_admin','company_rejected','archived'].map(st => `<button class="filter-chip ${adminAppFilter===st?'active':''}" onclick="adminAppFilter='${st}';renderAdminViews()">${getAppStatusInfo(st).text} (${applications.filter(a=>a.status===st).length})</button>`).join('')}
             <button class="filter-chip ${adminAppFilter === 'all' ? 'active' : ''}" onclick="adminAppFilter='all'; renderAdminViews();">Tümü (${applications.length})</button>
           </div>
           <button class="btn btn-outline btn-sm" onclick="resetAllData()">Demo Verilerini Sıfırla</button>
@@ -61,7 +65,7 @@ function renderAdminViews() {
                     <strong>${escapeHtml(topic.title)}</strong>
                     <small>${escapeHtml(acad.name)} · ${escapeHtml(app.groupName)} · ${app.students.length} öğrenci · ${escapeHtml(app.submittedAt)}</small>
                   </summary>
-                  ${historyPanel(app)}
+                  ${evidence(app)}${historyPanel(app)}
                   <div class="two-col" style="gap:16px;">
                     <div>
                       <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:4px;">Proje Ekibi (${app.students.length} Öğrenci)</div>
@@ -129,56 +133,8 @@ function renderAdminViews() {
             }).join('')
         }
       `;
-    } else if (activeTab === 'admin-topics') {
-      main.innerHTML = `
-        <div class="grid-cards">
-          ${topics.map(t => {
-            const comp = getCompany(t.companyId);
-            const appCount = applications.filter(a => a.topicId === t.id).length;
-            return `
-              <div class="entity-card">
-                <div>
-                  <div class="admin-company-banner" style="padding:9px 12px;">
-                    <div class="admin-company-name" style="font-size:16px;">${escapeHtml(comp.name)}</div>
-                    <span class="pill pill-amber">${appCount} Başvuru</span>
-                  </div>
-                  <h4 style="font-size:15.5px; color:var(--navy); margin-bottom:6px;">${escapeHtml(t.title)}</h4>
-                  <p style="font-size:13px; color:var(--muted);">${escapeHtml(t.summary)}</p>
-                  <div class="support-box">
-                    <div class="support-box-title">Taahhüt Edilen Destekler</div>
-                    <div class="support-chips">${t.supports.map(sp => `<span class="support-chip">✓ ${escapeHtml(sp)}</span>`).join('')}</div>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    } else if (activeTab === 'admin-companies') {
-      main.innerHTML = `
-        <div class="grid-cards">
-          ${companies.map(c => {
-            const cTopics = topics.filter(t => t.companyId === c.id);
-            return `
-              <div class="entity-card">
-                <div>
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                    <span class="pill pill-blue">${escapeHtml(c.location)}</span>
-                    <button class="btn btn-outline btn-sm" onclick="switchRole('company', '${c.id}')">Firma Hesabına Gir →</button>
-                  </div>
-                  <h3 style="font-size:18px; color:var(--navy);">${escapeHtml(c.name)}</h3>
-                  <div style="font-size:13px; color:var(--muted); margin-top:4px;">${escapeHtml(c.sector)}</div>
-                  <div style="font-size:13px; margin-top:8px;"><strong>Sanayi Danışmanı:</strong> ${escapeHtml(c.industrialAdvisor)}</div>
-                  <div style="font-size:13px; margin-top:4px;"><strong>Açılan Konu Sayısı:</strong> ${cTopics.length}</div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
     }
-  }
-
+}
 function review(id, next) {
   const app = applications.find(a=>a.id===id);
   if (auth.role !== 'admin' || app?.status !== 'pending_admin' ||
