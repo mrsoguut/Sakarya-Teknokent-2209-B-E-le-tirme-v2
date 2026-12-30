@@ -1,7 +1,7 @@
 // No dependencies. Run with node tests/check.cjs. Uses an in-memory DOM stub.
 const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm'), assert=require('node:assert/strict');
 const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
-const scripts=Array.from(read('index.html').matchAll(/<script src="([^"]+)"/g),m=>m[1]);
+const scripts=Array.from(read('index.html').matchAll(/<script src="([^"]+)"/g),m=>m[1].split('?')[0]);
 let data=null, run, field, selected=[], count=0;
 function boot(){
   const nodes={};

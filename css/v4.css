@@ -202,12 +202,13 @@ button:focus-visible,summary:focus-visible{outline:3px solid #2ea8d3;outline-off
 [data-theme=dark] .btn-navy{background:#414981;color:#fff}
 @media print{@page{margin:14mm}#printout h3{font-size:16pt}#printout p{margin:5pt 0}}
 
-/* Yönetim > Başvurular */
-.queueCards .queueCard{cursor:pointer;text-align:left;position:relative;min-width:0}
+.queueCards .queueCard{cursor:pointer;position:relative;text-align:left;min-width:0}
 .queueCard span{display:block}
-.queueCard::after{content:"↓";position:absolute;right:14px;bottom:14px;color:var(--muted);font-size:18px}
+.queueCard .kpi-label{padding-right:18px}
+.queueArrow{position:absolute;right:12px;top:12px;color:var(--primary);font-size:18px}
 .queueCard:hover,.queueCard[aria-pressed=true]{border-color:var(--primary);background:var(--primary-soft)}
 .queueCard[aria-pressed=true]{box-shadow:inset 0 -3px var(--primary)}
-.queueCard[aria-pressed=true]::after{content:"✓";color:var(--primary)}
-[data-app-filter]:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.queueCard:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+#queueHeading{scroll-margin-top:110px;font-size:16px;margin:0 0 14px;color:var(--navy)}
+#queueHeading:focus{outline:none;color:var(--primary-dark)}
 @media(min-width:761px){.grid-4.queueCards{grid-template-columns:repeat(4,minmax(0,1fr))}}

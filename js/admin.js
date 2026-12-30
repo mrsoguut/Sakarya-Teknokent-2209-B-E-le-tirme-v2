@@ -1,7 +1,10 @@
-function selectAdminFilter(key) {
-  adminAppFilter = key;
+function filterQueue(key) {
+  adminAppFilter=key;
   renderAdminViews();
-  document.querySelector('[data-app-filter="' + key + '"]')?.focus({preventScroll:true});
+  const heading=byId('queueHeading');
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'nearest'});
+  notify(heading.textContent);
 }
 
 function renderAdminViews() {
@@ -13,40 +16,40 @@ function renderAdminViews() {
     if(activeTab==='admin-topics'){main.innerHTML=approvalList();return;}
     if(['admin-companies','academics'].includes(activeTab)){main.innerHTML=directory(activeTab==='academics');return;}
     if (activeTab === 'admin-approvals') {
-      const mainFilters = [
-        ['pending_admin','Onay bekleyenler','amber'],
-        ['approved_for_company','Firmaya iletilenler','primary'],
-        ['matched_by_company','Eşleşenler','emerald'],
-        ['all','Tüm başvurular','navy']
+      const cards=[
+        ['pending_admin','Ön Onay Bekleyen','Başvuru','amber'],
+        ['approved_for_company','Firmaya İletilen','Başvuru','primary'],
+        ['matched_by_company','Eşleşen Proje','Grup','emerald'],
+        ['topics','Toplam Konu','Konu','navy']
       ];
-      const otherFilters = [
-        ['revision','Revizyonda'], ['rejected_by_admin','Yönetim reddi'],
-        ['company_rejected','Firma reddi'], ['archived','Arşivlenenler'],
-        ['closed','Sonuçsuz kapananlar']
-      ];
-      const rowsFor = key => key === 'all' ? applications :
-        applications.filter(a => key === 'closed' ? !active(a) : a.status === key);
-      const filteredApps = rowsFor(adminAppFilter);
-      const filterButton = ([key,label,color]) => {
-        const selected = adminAppFilter === key;
-        const count = rowsFor(key).length;
-        const cls = color ? 'kpi queueCard' : 'filter-chip' + (selected ? ' active' : '');
-        return `<button type="button" class="${cls}" aria-pressed="${selected}" data-app-filter="${key}" onclick="selectAdminFilter('${key}')">
-          ${color ? `<span class="kpi-label">${label}</span><span class="kpi-value" style="color:var(--${color})">${count}</span>` : `${label} (${count})`}
-        </button>`;
+      const labels={
+        pending_admin:'Onay Bekleyenler',approved_for_company:'Firmaya İletilenler',
+        matched_by_company:'Eşleşenler',revision:'Revizyon istendi',
+        rejected_by_admin:'Reddedildi',company_rejected:'Firma reddetti',
+        archived:'Diğer grup seçildi',all:'Tümü'
       };
+      if(adminAppFilter==='closed')labels.closed='Sonuçsuz kapandı';
+      const rowsFor = key => key==='all' ? applications :
+        applications.filter(a=>key==='closed' ? !active(a) : a.status===key);
+      const filteredApps=rowsFor(adminAppFilter);
+      const action=key=>key==='topics' ? "onclick=\"openReport('topics')\"" :
+        `aria-pressed="${adminAppFilter===key}" onclick="filterQueue('${key}')"`;
       main.innerHTML = `
-        <div class="grid-4 queueCards" role="group" aria-label="Başvuru durumları">
-          ${mainFilters.map(filterButton).join('')}
+        <div class="grid-4 queueCards" role="group" aria-label="Başvuru özetleri">
+          ${cards.map(([key,label,unit,color])=>`<button type="button" class="kpi queueCard" data-queue-card="${key}" ${action(key)}>
+            <span class="kpi-label">${label}</span>
+            <span class="kpi-value" style="color:var(--${color})">${key==='topics'?topics.length:rowsFor(key).length} ${unit}</span>
+            <span class="queueArrow" aria-hidden="true">${key==='topics'?'↗':'↓'}</span>
+          </button>`).join('')}
         </div>
         <div class="toolbar">
-          <div class="filter-bar" role="group" aria-label="Diğer başvuru durumları">
-            ${otherFilters.map(filterButton).join('')}
+          <div class="filter-bar">
+            ${Object.entries(labels).map(([key,label])=>`<button type="button" class="filter-chip ${adminAppFilter===key?'active':''}" ${action(key)}>${label} (${rowsFor(key).length})</button>`).join('')}
           </div>
-          <button type="button" class="btn btn-outline btn-sm" onclick="openReport('topics')">Toplam konu (${topics.length}) ↗</button>
           <button class="btn btn-outline btn-sm" onclick="resetAllData()">Demo Verilerini Sıfırla</button>
         </div>
 
+        <h3 id="queueHeading" tabindex="-1">${adminAppFilter==='all'?'Tüm başvurular':labels[adminAppFilter]} · ${filteredApps.length} başvuru</h3>
         ${filteredApps.length ? `<input class="form-input queue" type="search" oninput="searchQueue(this.value)" aria-label="Başvuru ara" placeholder="Firma, konu, akademisyen, grup veya öğrenci ara">
         <p id="emptyQueue" role="status" hidden>Bu aramayla eşleşen başvuru yok.</p>`:''}
         ${filteredApps.length === 0

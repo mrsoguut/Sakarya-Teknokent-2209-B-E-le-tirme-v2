@@ -28,7 +28,7 @@ function welcome(){
  <h2>Hoş geldiniz</h2><p>Devam etmek için rolünüzü seçin.</p>
  ${entry('academic','Akademisyen','person')}${entry('company','Firma','firm')}${entry('admin','Teknokent yönetimi','dash')}
  <div class="studentLink">Öğrenci misiniz?<button onclick="chooseRole('student')">Açık proje konularını inceleyin ${ico('arrow')}</button></div>
- <small>Demo v0.4 · Yalnızca örnek bilgiler kullanın.</small></div></section>`;
+ <small>Demo v0.4.2 · Yalnızca örnek bilgiler kullanın.</small></div></section>`;
 }
 function chooseRole(role){
  if(['admin','student'].includes(role))return switchRole(role);
@@ -58,7 +58,7 @@ function chromePanel(){
    byId('activeUserDisplay').innerHTML='<b class="circle">ST</b><span>Teknokent<br><small>Yönetici</small></span>';
  }
  byId('tools').innerHTML=`${admin?`<button class="iconButton" onclick="toggleRail()" aria-label="Menüyü aç veya daralt">${ico('menu')}</button><h1>${menus.find(m=>m[0]===activeTab)?.[1]||'Yönetim'}</h1>`:`<button class="wordmark" aria-label="Giriş sayfası" onclick="goHome()">${brand}</button>`}
- <small class="badgeDemo" title="Yalnızca örnek bilgiler kullanın">Demo v0.4</small><div class="toolEnd">
+ <small class="badgeDemo" title="Yalnızca örnek bilgiler kullanın">Demo v0.4.2</small><div class="toolEnd">
  ${admin&&['dashboard','reports'].includes(activeTab)?`<span class="period">${ico('date')}${new Date().getFullYear()}</span><button class="btn btn-outline" onclick="exportExcel()">Excel</button><button class="btn btn-navy" onclick="exportPDF()">PDF</button>`:''}
  ${themeButton()}<button class="iconButton" aria-label="Giriş ekranına dön" title="Giriş ekranına dön" onclick="goHome()">${ico('exit')}</button></div>`;
  byId('dynamicMain').getAnimations?.().forEach(a=>a.cancel());
