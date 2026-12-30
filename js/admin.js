@@ -1,3 +1,9 @@
+function selectAdminFilter(key) {
+  adminAppFilter = key;
+  renderAdminViews();
+  document.querySelector('[data-app-filter="' + key + '"]')?.focus({preventScroll:true});
+}
+
 function renderAdminViews() {
     const main = document.getElementById('dynamicMain');
 
@@ -7,44 +13,37 @@ function renderAdminViews() {
     if(activeTab==='admin-topics'){main.innerHTML=approvalList();return;}
     if(['admin-companies','academics'].includes(activeTab)){main.innerHTML=directory(activeTab==='academics');return;}
     if (activeTab === 'admin-approvals') {
-      const pendingCount = applications.filter(a => a.status === 'pending_admin').length;
-      const approvedCount = applications.filter(a => a.status === 'approved_for_company').length;
-      const matchedCount = applications.filter(a => a.status === 'matched_by_company').length;
-
-      const filteredApps = adminAppFilter === 'all'
-        ? applications
-        : applications.filter(a => adminAppFilter==='closed' ? !active(a) : a.status === adminAppFilter);
-
+      const mainFilters = [
+        ['pending_admin','Onay bekleyenler','amber'],
+        ['approved_for_company','Firmaya iletilenler','primary'],
+        ['matched_by_company','Eşleşenler','emerald'],
+        ['all','Tüm başvurular','navy']
+      ];
+      const otherFilters = [
+        ['revision','Revizyonda'], ['rejected_by_admin','Yönetim reddi'],
+        ['company_rejected','Firma reddi'], ['archived','Arşivlenenler'],
+        ['closed','Sonuçsuz kapananlar']
+      ];
+      const rowsFor = key => key === 'all' ? applications :
+        applications.filter(a => key === 'closed' ? !active(a) : a.status === key);
+      const filteredApps = rowsFor(adminAppFilter);
+      const filterButton = ([key,label,color]) => {
+        const selected = adminAppFilter === key;
+        const count = rowsFor(key).length;
+        const cls = color ? 'kpi queueCard' : 'filter-chip' + (selected ? ' active' : '');
+        return `<button type="button" class="${cls}" aria-pressed="${selected}" data-app-filter="${key}" onclick="selectAdminFilter('${key}')">
+          ${color ? `<span class="kpi-label">${label}</span><span class="kpi-value" style="color:var(--${color})">${count}</span>` : `${label} (${count})`}
+        </button>`;
+      };
       main.innerHTML = `
-        <div class="grid-4">
-          <div class="kpi">
-            <div class="kpi-label">Ön Onay Bekleyen</div>
-            <div class="kpi-value" style="color:var(--amber);">${pendingCount} Başvuru</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-label">Firmaya İletilen</div>
-            <div class="kpi-value" style="color:var(--primary);">${approvedCount} Başvuru</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-label">Eşleşen Proje</div>
-            <div class="kpi-value" style="color:var(--emerald);">${matchedCount} Grup</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-label">Toplam Konu</div>
-            <div class="kpi-value">${topics.length} Konu</div>
-          </div>
+        <div class="grid-4 queueCards" role="group" aria-label="Başvuru durumları">
+          ${mainFilters.map(filterButton).join('')}
         </div>
-
         <div class="toolbar">
-          <div class="filter-bar">
-            ${adminAppFilter==='closed'?'<span class="pill pill-navy">Sonuçsuz kapandı</span>':''}
-            <button class="filter-chip ${adminAppFilter === 'pending_admin' ? 'active' : ''}" onclick="adminAppFilter='pending_admin'; renderAdminViews();">Onay Bekleyenler (${pendingCount})</button>
-            <button class="filter-chip ${adminAppFilter === 'approved_for_company' ? 'active' : ''}" onclick="adminAppFilter='approved_for_company'; renderAdminViews();">Firmaya İletilenler (${approvedCount})</button>
-            <button class="filter-chip ${adminAppFilter === 'matched_by_company' ? 'active' : ''}" onclick="adminAppFilter='matched_by_company'; renderAdminViews();">Eşleşenler (${matchedCount})</button>
-
-            ${['revision','rejected_by_admin','company_rejected','archived'].map(st => `<button class="filter-chip ${adminAppFilter===st?'active':''}" onclick="adminAppFilter='${st}';renderAdminViews()">${getAppStatusInfo(st).text} (${applications.filter(a=>a.status===st).length})</button>`).join('')}
-            <button class="filter-chip ${adminAppFilter === 'all' ? 'active' : ''}" onclick="adminAppFilter='all'; renderAdminViews();">Tümü (${applications.length})</button>
+          <div class="filter-bar" role="group" aria-label="Diğer başvuru durumları">
+            ${otherFilters.map(filterButton).join('')}
           </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openReport('topics')">Toplam konu (${topics.length}) ↗</button>
           <button class="btn btn-outline btn-sm" onclick="resetAllData()">Demo Verilerini Sıfırla</button>
         </div>
 
