@@ -212,3 +212,14 @@ button:focus-visible,summary:focus-visible{outline:3px solid #2ea8d3;outline-off
 #queueHeading{scroll-margin-top:110px;font-size:16px;margin:0 0 14px;color:var(--navy)}
 #queueHeading:focus{outline:none;color:var(--primary-dark)}
 @media(min-width:761px){.grid-4.queueCards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.navBack{flex-shrink:0}
+.navBack:hover{background:var(--primary-soft);color:var(--primary)}
+.candidate[open] .projectDetail:not([open])>summary:after{content:'+'}
+.projectDetail>summary{padding:6px 0}
+@media(max-width:580px){
+ #tools .navBack{width:34px}
+ #tools .wordmark{width:min(36vw,150px)}
+ #tools .toolEnd{gap:4px}
+ .management #tools{gap:4px;padding-inline:8px}
+ .management #tools h1{flex:1;min-width:0;overflow-wrap:anywhere}
+}

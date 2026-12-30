@@ -23,7 +23,7 @@ function catalog(){
     <form class="finder" onsubmit="return false" oninput="filterCatalog(this)">
       <input type="search" name="term" class="form-input" aria-label="Konu ara" placeholder="Konu, firma veya beceri ara">
       ${select('departments','Tüm bölümler')}${select('requiredSkills','Tüm beceriler')}${select('supports','Tüm destekler')}
-      <button type="button" class="btn btn-outline" onclick="this.form.reset();filterCatalog(this.form)">Temizle</button>
+      <button type="button" class="btn btn-outline" onclick="this.form.reset();filterCatalog(this.form);stNav.save()">Temizle</button>
     </form>
     <div id="results">${cards(findTopics())}</div>`;
 }
@@ -43,7 +43,7 @@ function cards(list){
         <p class="proposal">${escapeHtml(t.summary)}</p>
         <div class="tag-list">${t.departments.map(d=>`<span class="tag-item">${escapeHtml(d)}</span>`).join('')}
         ${t.requiredSkills.map(x=>`<span class="tag-item skill">${escapeHtml(x)}</span>`).join('')}</div>
-        <details class="history"><summary>Firma destekleri (${t.supports.length})</summary>
+        <details class="history" data-nav-key="support-${t.id}"><summary>Firma destekleri (${t.supports.length})</summary>
         ${t.supports.map(sp=>`<p>✓ ${escapeHtml(sp)}</p>`).join('')}</details>
       </div>
       ${auth.role==='academic'?`<button class="btn btn-emerald" ${count||quota(auth.userId)>=5?"disabled":""} onclick="openApplyModal('${t.id}')">${count?'Aktif başvuru var':quota(auth.userId)>=5?'Başvuru sınırı dolu':'Ekip oluştur ve başvur'}</button>`:

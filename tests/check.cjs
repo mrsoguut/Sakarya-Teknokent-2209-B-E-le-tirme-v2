@@ -5,7 +5,7 @@ const scripts=Array.from(read('index.html').matchAll(/<script src="([^"]+)"/g),m
 let data=null, run, field, selected=[], count=0;
 function boot(){
   const nodes={};
-  field=id=>nodes[id]??={value:'',innerHTML:'',classList:{add(){},remove(){}},focus(){}};
+  field=id=>nodes[id]??={dataset:{},value:'',innerHTML:'',classList:{add(){},remove(){}},focus(){}};
   const ctx=vm.createContext({crypto:require('node:crypto'),Blob,TextEncoder,atob,window:{scrollTo(){}},matchMedia:()=>({matches:true}),document:{body:{classList:{remove(){},toggle(){},add(){}}},documentElement:{dataset:{}},getElementById:id=>nodes[id]||(id==='applyGroupName'?{focus(){}}:null),addEventListener(){},querySelectorAll:()=>selected},
     localStorage:{getItem:()=>data,setItem:(k,v)=>data=v,removeItem:()=>data=null},confirm:()=>true,
     setTimeout(){},clearTimeout(){},event:{preventDefault(){}},console});

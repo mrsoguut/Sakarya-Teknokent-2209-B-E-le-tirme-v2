@@ -64,7 +64,7 @@ function companyList(t,rows){
     ${t.approval==='rejected'?`<p>${escapeHtml(t.decision)}</p>`:''}
     <details class="history"><summary>Konu ve destekler</summary><p>${escapeHtml(t.summary)}</p><p>${escapeHtml(t.supports.join(' · '))}</p></details>
     <h3>${matched(t.id)?'Eşleşen grup':'Başvurular · '+rows.length}</h3>
-    ${rows.map(a=>`<details class="candidate"><summary><b>${escapeHtml(a.groupName)}</b><span>${escapeHtml(getAcademic(a.academicId).name)}</span><small>${a.students.length} öğrenci</small></summary>
+    ${rows.map(a=>`<details class="candidate" data-nav-key="candidate-${a.id}"><summary><b>${escapeHtml(a.groupName)}</b><span>${escapeHtml(getAcademic(a.academicId).name)}</span><small>${a.students.length} öğrenci</small></summary>
       ${evidence(a)}<p class="proposal">${escapeHtml(a.projectProposalNote)}</p>
       ${a.students.map(s=>`<p class="student-card-row">${s.isLead?'★ ':''}${escapeHtml([s.fullName,s.dept,s.grade,s.email,s.phone].join(' · '))}</p>`).join('')}
       ${a.academicNotes.map(n=>`<p class="proposal">${escapeHtml(n.text)}</p>`).join('')}

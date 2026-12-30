@@ -53,14 +53,18 @@
     }
     if (!saveState()) return;
     closeAuthModal();
+    window.scrollTo(0,0);
     renderApp();
+    stNav.track();
   }
 
   function setTab(tab) {
+    stNav.beforeTab();
     if(tab==='admin-approvals')adminAppFilter='pending_admin';
     activeTab = tab;
     window.scrollTo(0,0);
     renderApp();
+    stNav.track();
   }
 
   // ÜST BAR VE NAVİGASYON
@@ -141,7 +145,9 @@
         </div>
       </div>
     `;
+    byId('authModal').dataset.picker='roles';
     document.getElementById('authModal').classList.add('open');
+    stNav.track();
   }
 
   function closeAuthModal() {

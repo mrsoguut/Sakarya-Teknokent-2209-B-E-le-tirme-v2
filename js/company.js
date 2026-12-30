@@ -33,7 +33,7 @@ function renderCompanyViews() {
             ${myTopics.map(t => {
               const approvedCnt = applications.filter(a => a.topicId === t.id && (a.status === 'approved_for_company' || a.status === 'matched_by_company')).length;
               return `
-                <div class="topic-select-card ${t.id === compSelectedTopicId ? 'selected' : ''}" onclick="compSelectedTopicId='${t.id}'; renderCompanyViews();">
+                <div class="topic-select-card ${t.id === compSelectedTopicId ? 'selected' : ''}" onclick="compSelectedTopicId='${t.id}'; renderCompanyViews(); stNav.track();">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
                     <span class="pill pill-blue">${topicLabel(t)}</span>
                     <span class="pill pill-amber">${approvedCnt} Başvuru</span>

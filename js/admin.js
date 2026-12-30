@@ -4,7 +4,7 @@ function filterQueue(key) {
   const heading=byId('queueHeading');
   heading.focus({preventScroll:true});
   heading.scrollIntoView({block:'nearest'});
-  notify(heading.textContent);
+  notify(heading.textContent);stNav.track();
 }
 
 function renderAdminViews() {

@@ -1,16 +1,20 @@
-# Sakarya Teknokent · 2209-B eşleştirme v0.4
+# Sakarya Teknokent · 2209-B eşleştirme v0.4.3
 
 Tarayıcıda çalışan bir demodur. Gerçek veri veya kişisel belge kullanmayın. Rol seçici kimlik doğrulamaz. Veriler farklı cihazlar arasında paylaşılmaz. Bu kayıtlar TÜBİTAK'a başvuru oluşturmaz.
 
 ## GitHub ve Vercel
 
-Yeni bir repo için Tam paketini çıkarın. Vercel'in yayımladığı dizinde index.html, assets/, css/ ve js/ birlikte olmalı. Framework Preset olarak Other seçilebilir. Statik uygulama için derleme veya npm kurulumu gerekmez. V0.3 kurulu repoya Yama paketini açarak dosyaları aynı yollara kopyalayın. Her iki paketi bir arada yüklemeyin. server/ dizini ilerideki sunucu çalışması için örnek kod içerir. Statik siteye gizli anahtar veya SMTP parolası koymayın.
+Yeni bir repo için Tam paketini çıkarın. Vercel'in yayımladığı dizinde index.html, assets/, css/ ve js/ birlikte olmalı. Framework Preset olarak Other seçilebilir. Statik uygulama için derleme veya npm kurulumu gerekmez. V0.4, V0.4.1 veya V0.4.2 kurulu repoya Yama paketini açarak dosyaları aynı yollara kopyalayın. Her iki paketi bir arada yüklemeyin. server/ dizini ilerideki sunucu çalışması için örnek kod içerir. Statik siteye gizli anahtar veya SMTP parolası koymayın.
 
 Yerel deneme için proje dizininde python -m http.server 8080 --bind 127.0.0.1 çalıştırın. http://127.0.0.1:8080 adresini kullanın. Aynı tarayıcı ve site adresinde v0.3 kayıtları korunur. Yeni örnekler yalnızca temiz depoda görünür. Demo sıfırlama işlemi yerel kayıtları ve ekleri siler. Deneme için ayrı bir tarayıcı profili kullanabilirsiniz.
 
 ## Görünüm
 
 Giriş ekranında rolü seçin. Varsayılan açık temadır. Ay veya güneş düğmesiyle yapılan seçim aynı tarayıcıda saklanır. Yönetimde sol menüyü daraltabilirsiniz. Genel bakışta grafik çubuklarına tıklayarak kayıtları inceleyin. Haftalık grafik son kayıt haftasında biter. Genel bakış çıktıları konuları, Raporlar çıktıları seçili liste ve filtreleri kullanır. PDF için yazdırma ekranında arka plan grafiklerini açabilirsiniz.
+
+## Gezinme
+
+Üstteki geri oku ve tarayıcı geçmişi sekmeleri, detayları ve başvuru penceresini izler. Aynı sekmede yenileme yapıldığında seçili liste, arama ve kaydırma konumu korunur. Kaydedilmemiş form girişleri ve dosya seçimleri geçmişe alınmaz. Giriş ekranı düğmesi ile çıkıldığında eski oturumun ekranları yeniden açılmaz. Geri tuşu onay, eşleşme veya ret işlemini geri almaz.
 
 ## İlk deneme
 

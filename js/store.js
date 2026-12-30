@@ -81,7 +81,7 @@ function transition(app,status,note){
 }
 function historyPanel(app){
   if(!app.history?.length) return '';
-  return `<details class="history"><summary>İşlem geçmişi (${app.history.length})</summary>
+  return `<details class="history" data-nav-key="history-${app.id}"><summary>İşlem geçmişi (${app.history.length})</summary>
     ${app.history.map(h=>`<p>${new Date(h.at).toLocaleString('tr-TR')} · <b>${getAppStatusInfo(h.status).text}</b> · ${escapeHtml(h.note)}</p>`).join('')}
     ${(app.versions||[]).map(v=>`<p>Önceki sürüm · ${escapeHtml(v.date)} · ${escapeHtml(v.groupName)}<br>${escapeHtml(v.proposal)}</p>`).join('')}
   </details>`;

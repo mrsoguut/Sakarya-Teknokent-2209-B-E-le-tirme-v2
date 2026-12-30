@@ -28,6 +28,7 @@ function openApplyModal(topicId,id=null){
   renderApplyModalContent();
   byId('applyModal').classList.add('open');
   byId('applyGroupName').focus();
+  stNav.track();
 }
   function syncModalStudentInputs() {
     modalStudents = modalStudents.map((st, idx) => ({
@@ -140,7 +141,7 @@ function openApplyModal(topicId,id=null){
         </div>
 
         <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
-          <button type="button" class="btn btn-outline" onclick="closeApplyModal()">Vazgeç</button>
+          <button type="button" class="btn btn-outline" onclick="stNav.dismiss()">Vazgeç</button>
           <button type="submit" class="btn btn-emerald">${editingId?'Yeniden gönder':'Talebi gönder'}</button>
         </div>
       </form>

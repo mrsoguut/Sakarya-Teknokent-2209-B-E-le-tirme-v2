@@ -2,6 +2,7 @@ function showApplications(status='all',id=''){
   adminAppFilter=status;activeTab='admin-approvals';renderApp();
   const row=id&&document.querySelector('[data-request="'+id+'"]');
   if(row){row.open=true;row.scrollIntoView({block:'center'});}else window.scrollTo(0,0);
+  stNav.track();
 }
 function openReport(key){
   reportFilter={};reportView=key;setTab('reports');
@@ -23,11 +24,12 @@ function weeks(){
 }
 function weekTable(i){
   const w=weeks()[i],box=byId('recent');
+  box.dataset.week=String(i);
   box.innerHTML=recentTable(w.items,w.label+' haftası',true);
-  box.scrollIntoView({block:'nearest'});
+  box.scrollIntoView({block:'nearest'});stNav.track();
 }
 function recentTable(rows,title='Son başvurular',filtered=false){
-  return `<div class="heading"><h3>${escapeHtml(title)}</h3><button onclick="${filtered?'renderApp()':'showApplications()'}">${filtered?'Temizle':'Tümünü gör'}</button></div>
+  return `<div class="heading"><h3>${escapeHtml(title)}</h3><button onclick="${filtered?'renderApp();stNav.track()':'showApplications()'}">${filtered?'Temizle':'Tümünü gör'}</button></div>
   <div class="request headerRow"><span>Grup ve konu</span><span>Firma</span><span>Durum</span></div>
   ${rows.map(a=>{
     const topic=getTopic(a.topicId),company=getCompany(topic.companyId),info=getAppStatusInfo(a.status);

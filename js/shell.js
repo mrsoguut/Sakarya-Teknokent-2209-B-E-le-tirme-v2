@@ -28,7 +28,7 @@ function welcome(){
  <h2>Hoş geldiniz</h2><p>Devam etmek için rolünüzü seçin.</p>
  ${entry('academic','Akademisyen','person')}${entry('company','Firma','firm')}${entry('admin','Teknokent yönetimi','dash')}
  <div class="studentLink">Öğrenci misiniz?<button onclick="chooseRole('student')">Açık proje konularını inceleyin ${ico('arrow')}</button></div>
- <small>Demo v0.4.2 · Yalnızca örnek bilgiler kullanın.</small></div></section>`;
+ <small>Demo v0.4.3 · Yalnızca örnek bilgiler kullanın.</small></div></section>`;
 }
 function chooseRole(role){
  if(['admin','student'].includes(role))return switchRole(role);
@@ -36,16 +36,20 @@ function chooseRole(role){
  byId('authModalBody').innerHTML=`<label for="account">${acad?'Akademisyen':'Firma'} demo hesabı</label>
  <select id="account" class="form-select">${(acad?academics:companies).map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join('')}</select>
  <button class="btn btn-navy" onclick="switchRole('${role}',byId('account').value)">Devam et ${ico('arrow')}</button>`;
- byId('authModal').classList.add('open');byId('account').focus();
+ byId('authModal').classList.add('open');byId('authModal').dataset.picker=role;byId('account').focus();stNav.track();
 }
 function goHome(){
  if(busy)return;
  closeAuthModal();closeApplyModal();
  document.body.className='landing';byId('dynamicMain').innerHTML='';
- window.scrollTo(0,0);
+ window.scrollTo(0,0);stNav.logout();
 }
 function toggleRail(){
- document.body.classList.toggle(window.matchMedia('(max-width: 960px)').matches?'drawer':'compact');
+ if(!window.matchMedia('(max-width: 960px)').matches){
+   document.body.classList.toggle('compact');return;
+ }
+ if(document.body.classList.contains('drawer')){stNav.back();return}
+ document.body.classList.add('drawer');stNav.track();
 }
 function chromePanel(){
  const admin=auth.role==='admin';
@@ -57,8 +61,8 @@ function chromePanel(){
    byId('dynamicNavBar').innerHTML=menus.map(([id,label,i,num])=>`<button title="${label}" class="sideItem ${id===activeTab?'here':''}" onclick="setTab('${id}')">${ico(i)}<span>${label}</span>${num===undefined?'':'<b>'+num+'</b>'}</button>`).join('');
    byId('activeUserDisplay').innerHTML='<b class="circle">ST</b><span>Teknokent<br><small>Yönetici</small></span>';
  }
- byId('tools').innerHTML=`${admin?`<button class="iconButton" onclick="toggleRail()" aria-label="Menüyü aç veya daralt">${ico('menu')}</button><h1>${menus.find(m=>m[0]===activeTab)?.[1]||'Yönetim'}</h1>`:`<button class="wordmark" aria-label="Giriş sayfası" onclick="goHome()">${brand}</button>`}
- <small class="badgeDemo" title="Yalnızca örnek bilgiler kullanın">Demo v0.4.2</small><div class="toolEnd">
+ byId('tools').innerHTML=`<button class="iconButton navBack" type="button" onclick="stNav.back()" aria-label="Geri" title="Geri"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>${admin?`<button class="iconButton" onclick="toggleRail()" aria-label="Menüyü aç veya daralt">${ico('menu')}</button><h1>${menus.find(m=>m[0]===activeTab)?.[1]||'Yönetim'}</h1>`:`<button class="wordmark" aria-label="Giriş sayfası" onclick="goHome()">${brand}</button>`}
+ <small class="badgeDemo" title="Yalnızca örnek bilgiler kullanın">Demo v0.4.3</small><div class="toolEnd">
  ${admin&&['dashboard','reports'].includes(activeTab)?`<span class="period">${ico('date')}${new Date().getFullYear()}</span><button class="btn btn-outline" onclick="exportExcel()">Excel</button><button class="btn btn-navy" onclick="exportPDF()">PDF</button>`:''}
  ${themeButton()}<button class="iconButton" aria-label="Giriş ekranına dön" title="Giriş ekranına dön" onclick="goHome()">${ico('exit')}</button></div>`;
  byId('dynamicMain').getAnimations?.().forEach(a=>a.cancel());

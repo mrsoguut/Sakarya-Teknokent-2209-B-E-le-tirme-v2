@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sakarya Teknokent | TÜBİTAK 2209-B Eşleştirme Platformu</title>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/interface.css">
-  <link rel="stylesheet" href="css/v4.css?v=042">
+  <link rel="stylesheet" href="css/base.css?v=043">
+  <link rel="stylesheet" href="css/interface.css?v=043">
+  <link rel="stylesheet" href="css/v4.css?v=043">
   <link rel="icon" href="assets/favicon.png">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("stTheme")==="dark"?"dark":"light"}catch{}</script>
 </head>
@@ -26,44 +26,45 @@
   <footer class="siteFoot">Sakarya Teknokent &nbsp; / &nbsp; 2209-B Eşleştirme Platformu · Demo verileri bu tarayıcıda saklanır.</footer>
 </div>
 <!-- BAŞVURU MODALI (AKADEMİSYEN: DİNAMİK ÖĞRENCİ EKLEME + PROJE YÜRÜTÜCÜSÜ SEÇİMİ) -->
-<div class="modal-backdrop" id="applyModal" onclick="if(event.target.id==='applyModal') closeApplyModal()">
+<div class="modal-backdrop" id="applyModal" onclick="if(event.target.id==='applyModal') stNav.dismiss()">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="card-title">
       <span>Eşleşme talebi</span>
-      <button onclick="closeApplyModal()" style="border:none; background:none; font-size:20px; cursor:pointer; color:var(--muted);">✕</button>
+      <button onclick="stNav.dismiss()" style="border:none; background:none; font-size:20px; cursor:pointer; color:var(--muted);">✕</button>
     </div>
     <div id="applyModalBody"></div>
   </div>
 </div>
 
 <!-- ROL / HESAP SEÇİMİ MODALI -->
-<div class="modal-backdrop" id="authModal" onclick="if(event.target.id==='authModal') closeAuthModal()">
+<div class="modal-backdrop" id="authModal" onclick="if(event.target.id==='authModal') stNav.dismiss()">
   <div class="modal-box" style="max-width:600px;" onclick="event.stopPropagation()">
     <div class="card-title">
       <span>Rol / Hesap Seçimi</span>
-      <button onclick="closeAuthModal()" style="border:none; background:none; font-size:20px; cursor:pointer; color:var(--muted);">✕</button>
+      <button onclick="stNav.dismiss()" style="border:none; background:none; font-size:20px; cursor:pointer; color:var(--muted);">✕</button>
     </div>
     <div class="role-login-grid" id="authModalBody"></div>
   </div>
 </div>
 
 <div role="status" id="notice" hidden></div>
-<script src="js/demo.js"></script>
-<script src="js/store.js"></script>
-<script src="js/common.js"></script>
-<script src="js/catalog.js"></script>
-<script src="js/admin.js?v=042"></script>
-<script src="js/academic.js"></script>
-<script src="js/application.js"></script>
-<script src="js/company.js"></script>
-<script src="js/workflow.js"></script>
-<script src="js/files.js"></script>
-<script src="js/dashboard.js"></script>
-<script src="js/export.js"></script>
-<script src="js/shell.js?v=042"></script>
-<script src="js/overview.js"></script>
-<script src="js/templates.js"></script>
-<script src="js/logo.js"></script>
-<script src="js/main.js"></script>
+<script src="js/demo.js?v=043"></script>
+<script src="js/store.js?v=043"></script>
+<script src="js/common.js?v=043"></script>
+<script src="js/catalog.js?v=043"></script>
+<script src="js/admin.js?v=043"></script>
+<script src="js/academic.js?v=043"></script>
+<script src="js/application.js?v=043"></script>
+<script src="js/company.js?v=043"></script>
+<script src="js/workflow.js?v=043"></script>
+<script src="js/files.js?v=043"></script>
+<script src="js/dashboard.js?v=043"></script>
+<script src="js/export.js?v=043"></script>
+<script src="js/shell.js?v=043"></script>
+<script src="js/overview.js?v=043"></script>
+<script src="js/templates.js?v=043"></script>
+<script src="js/logo.js?v=043"></script>
+<script src="js/navigation.js?v=043"></script>
+<script src="js/main.js?v=043"></script>
 </body>
 </html>

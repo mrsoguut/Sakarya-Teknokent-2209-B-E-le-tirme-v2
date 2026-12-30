@@ -5,7 +5,7 @@ function dashboard(){
     ${list.map(o=>`<option value="${o.id}" ${reportFilter[key]===o.id?'selected':''}>${escapeHtml(o.name)}</option>`).join('')}</select>`;
   return `    <div class="finder">${picker('firm','Tüm firmalar',companies)}${picker('advisor','Tüm akademisyenler',academics)}
     ${picker('state','Başvuru durumu',reportStates.map(id=>({id,name:getAppStatusInfo(id).text})))}
-    <button class="btn btn-outline" onclick="reportFilter={};reportView='topics';renderApp()">Temizle</button></div>
+    <button class="btn btn-outline" onclick="reportFilter={};reportView='topics';renderApp();stNav.track()">Temizle</button></div>
     <section id="report">${reportHTML()}</section>`;
 }
 function refreshReport(){byId('report').innerHTML=reportHTML();}
@@ -45,10 +45,10 @@ function reportData(f=reportFilter,view=reportView){
   return {metrics,rows,people,head,filter,title:metrics.find(m=>m[0]===view)[1]};
 }
 function peopleHTML(people){
-  return people.map(({p,sub,related})=>`<details class="candidate"><summary><b>${escapeHtml(p.name)}</b><span>${related.length} konu · ${sub.length} başvuru</span></summary>
+  return people.map(({p,sub,related})=>`<details class="candidate" data-nav-key="person-${p.id}"><summary><b>${escapeHtml(p.name)}</b><span>${related.length} konu · ${sub.length} başvuru</span></summary>
     <p class="proposal">${escapeHtml([p.department||p.sector,p.email,p.phone].filter(Boolean).join(' · '))}</p>
-    ${related.map(t=>`<div class="history"><b>${escapeHtml(t.title)}</b> · ${escapeHtml(getCompany(t.companyId).name)} · ${topicLabel(t)}
-    ${sub.filter(a=>a.topicId===t.id).map(a=>`<p>${escapeHtml(a.groupName)} · ${escapeHtml(getAcademic(a.academicId).name)} · ${getAppStatusInfo(a.status).text}</p>`).join('')}</div>`).join('')||'Henüz konu yok.'}
+    ${related.map(t=>`<details class="history projectDetail" data-nav-key="project-${p.id}-${t.id}"><summary><b>${escapeHtml(t.title)}</b> · ${escapeHtml(getCompany(t.companyId).name)} · ${topicLabel(t)}</summary><p>${escapeHtml(t.summary)}</p>
+    ${sub.filter(a=>a.topicId===t.id).map(a=>`<p>${escapeHtml(a.groupName)} · ${escapeHtml(getAcademic(a.academicId).name)} · ${getAppStatusInfo(a.status).text}</p>`).join('')}</details>`).join('')||'Henüz konu yok.'}
     </details>`).join('');
 }
 function directory(acad){
@@ -57,12 +57,12 @@ function directory(acad){
 }
 function reportHTML(){
   const d=reportData();
-  return `<div class="metrics">${d.metrics.map(([key,label,n])=>`<button class="kpi" aria-pressed="${reportView===key}" onclick="reportView='${key}';refreshReport()"><span class="kpi-label">${label}</span><div class="kpi-value">${n}</div></button>`).join('')}</div>
+  return `<div class="metrics">${d.metrics.map(([key,label,n])=>`<button class="kpi" aria-pressed="${reportView===key}" onclick="reportView='${key}';refreshReport();stNav.track()"><span class="kpi-label">${label}</span><div class="kpi-value">${n}</div></button>`).join('')}</div>
     <div class="card"><h3>${d.title} · ${d.rows.length}</h3>${!d.rows.length?'Kayıt bulunamadı.':d.people?peopleHTML(d.people):`<div class="glance-table-wrap"><table class="glance-table"><thead><tr>${d.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>
     ${d.rows.map(r=>`<tr>${r.map(v=>`<td>${escapeHtml(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}</div>`;
 }
 function approvalList(){
-  return `<h2>Konu onayı</h2>${[...topics].sort((a,b)=>Number(b.approval==='pending')-Number(a.approval==='pending')).map(t=>`<details class="card candidate"><summary><b>${escapeHtml(t.title)}</b><span>${escapeHtml(getCompany(t.companyId).name)}</span><small>${topicLabel(t)}</small></summary>
+  return `<h2>Konu onayı</h2>${[...topics].sort((a,b)=>Number(b.approval==='pending')-Number(a.approval==='pending')).map(t=>`<details class="card candidate" data-nav-key="topic-${t.id}"><summary><b>${escapeHtml(t.title)}</b><span>${escapeHtml(getCompany(t.companyId).name)}</span><small>${topicLabel(t)}</small></summary>
     <p class="proposal">${escapeHtml(t.summary)}</p><p>${escapeHtml([t.category,t.teamSize,...t.departments,...t.requiredSkills].join(' · '))}</p>
     <p class="proposal">${escapeHtml(t.supports.join(' · '))}</p>
     ${t.approval==='pending'?`<input id="reason-${t.id}" class="form-input" placeholder="Ret gerekçesi"><div class="actions"><button class="btn btn-emerald" onclick="decideTopic('${t.id}',true)">Onayla ve yayımla</button><button class="btn btn-outline-rose" onclick="decideTopic('${t.id}',false)">Reddet</button></div>`:escapeHtml(t.decision||'')}</details>`).join('')}`;
